@@ -35,7 +35,7 @@ But an error is thrown.
 2. Why does this error occur?
 3. What can be done to fix it?
 
-**Your Answer:**
+**Your Answer:** The error is `Uncaught TypeError: Cannot read properties of null (reading 'style')`. This occurs because the `index.js` file hasn't been linked to the HTML file. To fix it, the `index.js` needs to be linked using the `<script>` element at the end of the body. This ensures that all the elements have been loaded before running the script.
 
 ## Question 2: event.target vs event.currentTarget
 
@@ -59,7 +59,7 @@ div.addEventListener('click', (event) => {
 
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
 
-**Your Answer:**
+**Your Answer:** `event.currentTarget` refers to the element that is _listening_ for the event (the body in this case).`event.target` refers to the element that was clicked (the div or the button). This is due to **event bubbling**, meaning that all ancestors of the element listening will trigger the event.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -94,8 +94,25 @@ document.body.append(productCard);
 
 However, when the page loads and the code is executed, the user isn't able to see the image, product name or product price. What is the issue with this code?
 
-**Your Answer:**
+**Your Answer:** This is happening because the `img`, `h3`, and `p` elements were not added to the `div` element. First the `productImage`, `productName`, and `productPrice` need to be appended to `productCard`, making it its children elements. Lastly, we can append it to the body.
 
+The code should look as follows:
+
+```js
+const productCard = document.createElement('div');
+const productImage = document.createElement('img');
+const productName = document.createElement('h3');
+const productPrice = document.createElement('p');
+
+productImage.src = product.img;
+productName.textContent = product.name;
+productPrice.textContent = `$${product.price}`;
+
+// Append elements to productCard\
+productCard.append(productImage, productName, productPrice);
+
+document.body.append(productCard);
+```
 
 ## Question 4: Event Delegation and event.target.closest()
 
