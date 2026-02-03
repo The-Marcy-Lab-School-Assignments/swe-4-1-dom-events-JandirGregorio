@@ -94,7 +94,9 @@ document.body.append(productCard);
 
 However, when the page loads and the code is executed, the user isn't able to see the image, product name or product price. What is the issue with this code?
 
-**Your Answer:** This is happening because the `img`, `h3`, and `p` elements were not added to the `div` element. First the `productImage`, `productName`, and `productPrice` need to be appended to `productCard`, making it its children elements. Lastly, we can append it to the body.
+**Your Answer:** The issue with the code is that the `productImage`, `productName`, and `productPrice` elements were not appended to the `productCard` parent element. As a result, _only_ the `productCard` was added to the `body`.
+
+To solve this, the `productImage`, `productName`, and `productPrice` elements need to be appended to `productCard` before `productCard` gets appended to the `body`, making it its children elements. Lastly, we can append it to the body.
 
 The code should look as follows:
 
@@ -108,7 +110,7 @@ productImage.src = product.img;
 productName.textContent = product.name;
 productPrice.textContent = `$${product.price}`;
 
-// Append elements to productCard\
+// Append elements to productCard
 productCard.append(productImage, productName, productPrice);
 
 document.body.append(productCard);
@@ -151,7 +153,9 @@ todoList.addEventListener('click', (event) => {
 1. What is the name for this approach to event handling? What is the alternative and why is this approach better?
 2. Explain what the `event.target.closest('li')` method does and why it is essential to this approach.
 
-**Your Answer:**
+**Your Answer:** The name of this approach is called **Event Delegation**. The alternative is to add an event listener to each child element, hence **Event Propagation**.
+
+`event.target` could be the cliked element despite the event listener being on the `ul`. `closest()` solves this issue by looking for a matchig `li` element up the element tree, of `null` if it doesn't. Without it, we the cliked element could be anything within the element _listening_, including itself. This makes it so that we only target the specific element we need to modify.
 
 ## Question 5: NodeList
 
@@ -160,4 +164,6 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 1. What is the difference between `querySelectorAll()` and `querySelector()`. Give an example of when you would use `querySelectorAll()`.
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
-**Your Answer:**
+**Your Answer:** `querySelector()` only returns the **first** element that matches a specified CSS selector. `querySelectorAll()` returns _all_ elements that match the specified CSS selector as a **NodeList**.
+
+For instance, I would use `querySelectorAll()` if I want to select all list items with a class of `fruit-item` (`li.fruit-item`).
