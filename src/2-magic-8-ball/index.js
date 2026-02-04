@@ -20,12 +20,27 @@ const fortunes = [
   "My sources say no",
   "Outlook not so good",
   "Very doubtful",
-]
+  "Yes Queen 💅",
+  "Maybe, move with precaution",
+  "In the near future, not today",
+  "God knows"
+];
 
 /* 
 TODO:
-- [ ] Add an event listener to the ask button that:
-  - [ ] hides the eight ball (hint: adjust the style.display property)
-  - [ ] generates a random fortune from the fortunes array
-  - [ ] shows the fortune in the answer element
+- [x] Add an event listener to the ask button that:
+  - [x] hides the eight ball (hint: adjust the style.display property)
+  - [x] generates a random fortune from the fortunes array
+  - [x] shows the fortune in the answer element
 */
+
+const askButton = document.getElementById('ask-btn');
+const eightBall = document.getElementById('eight');
+const answer = document.getElementById('answer');
+
+askButton.addEventListener('click', () => {
+  eightBall.style.display = 'none';
+  answer.style.display = 'block';
+  const randomFortune = Math.floor(Math.random() * fortunes.length);
+  answer.textContent = fortunes[randomFortune];
+});
