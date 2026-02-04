@@ -42,5 +42,5 @@ askButton.addEventListener('click', () => {
   eightBall.style.display = 'none';
   answer.style.display = 'block';
   const randomFortune = Math.floor(Math.random() * fortunes.length);
-  answer.innerText = fortunes[randomFortune];
+  answer.textContent = fortunes[randomFortune];
 });
